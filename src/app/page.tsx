@@ -9,10 +9,9 @@ import { Parallax } from "@/components/Parallax";
 import { ProcessRail } from "@/components/ProcessRail";
 import { AssemblyViewer } from "@/components/AssemblyViewer";
 import { Blueprint, type BlueprintKind } from "@/components/Blueprint";
-import { GeoPanel } from "@/components/GeoPanel";
 import { Magnetic } from "@/components/Magnetic";
 import { SectionHead } from "@/components/SectionHead";
-import { company, processSteps, projects, services, siteGallery } from "@/content/site";
+import { company, industries, processSteps, projects, services, siteGallery } from "@/content/site";
 
 const cardMedia: Record<string, { photo?: string; kind?: BlueprintKind }> = {
   "civil-construction": { kind: "civil-frame" },
@@ -132,11 +131,22 @@ export default function Home() {
         <div className="pb-24 md:pb-32" />
       </section>
 
-      {/* 07 — WHERE WE WORK */}
+      {/* 07 — SECTORS */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="07" eyebrow="Geography" title="Where we work" intro="Based in Karachi, delivering on site across the city and its industrial zones." />
-          <GeoPanel />
+          <SectionHead index="07" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Industrial plants, institutions and construction, wherever the job is." />
+          <ul className="border-t rule">
+            {industries.map((x, i) => (
+              <li key={x.title} className="rule border-b">
+                <Link href="/industries" className="row-link grid items-baseline gap-3 px-2 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+                  <span className="tech text-accent md:col-span-1">/ 0{i + 1}</span>
+                  <h3 className="h-display text-3xl md:col-span-5 md:text-5xl">{x.title}</h3>
+                  <p className="text-mute md:col-span-5">{x.note}</p>
+                  <span className="tech md:col-span-1 md:text-right">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
