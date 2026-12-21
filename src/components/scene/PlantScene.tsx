@@ -183,7 +183,7 @@ function LightPole({ x, z, m }: { x: number; z: number; m: Mats }) {
   );
 }
 
-function World({ mode, progress }: { mode: SceneMode; progress?: React.MutableRefObject<number> }) {
+function World({ mode, progress, lite }: { mode: SceneMode; progress?: React.MutableRefObject<number>; lite: boolean }) {
   const { camera, pointer, size } = useThree();
   const p = useRef(0); const head = useRef<THREE.PointLight>(null); const plant = useRef<THREE.Group>(null);
   const narrow = size.width / size.height < 0.85;
@@ -227,7 +227,7 @@ function World({ mode, progress }: { mode: SceneMode; progress?: React.MutableRe
     <>
       <Environment files="/hdr/sunset.hdr" background backgroundBlurriness={0.015} environmentIntensity={0.85} backgroundIntensity={1} environmentRotation={[0, SUN_ROT, 0]} backgroundRotation={[0, SUN_ROT, 0]} />
       <fogExp2 attach="fog" args={["#a07a74", 0.0105]} />
-      <directionalLight position={sunPos} intensity={5.2} color="#ffb47a" castShadow shadow-mapSize={narrow ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.04}
+      <directionalLight position={sunPos} intensity={5.2} color="#ffb47a" castShadow={!lite} shadow-mapSize={narrow ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.04}
         shadow-camera-left={-48} shadow-camera-right={48} shadow-camera-top={42} shadow-camera-bottom={-42} shadow-camera-near={1} shadow-camera-far={320} />
       <pointLight ref={head} intensity={0} distance={10} color="#ffcf9a" decay={1.6} />
 
@@ -239,23 +239,27 @@ function World({ mode, progress }: { mode: SceneMode; progress?: React.MutableRe
         {[[-10, -36, 1, true], [0, -42, 1.15, false], [10, -36, 1, false], [-22, -48, 0.95, false], [23, -50, 0.95, false]].map(([x, z, s, d]) => <Tank key={x as number} x={x as number} z={z as number} s={s as number} detail={d as boolean} m={mats} />)}
         {[[-6, -30], [7, -30], [-18, -40], [18, -40]].map(([x, z]) => <LightPole key={x + "" + z} x={x} z={z} m={mats} />)}
       </group>
-      <Sparkles count={narrow ? 40 : 90} scale={[30, 8, 60]} position={[0, 2, -16]} size={1.6} speed={0.2} color="#ffe3b8" opacity={0.35} />
+      {!lite && <Sparkles count={90} scale={[30, 8, 60]} position={[0, 2, -16]} size={1.6} speed={0.2} color="#ffe3b8" opacity={0.35} />}
     </>
   );
 }
 
+/** Phones and low-core devices get a lighter render: no shadows, no post-processing, 1x pixel ratio. */
+const isLite = () => typeof window !== "undefined" && (window.innerWidth < 820 || (navigator.hardwareConcurrency ?? 8) <= 4);
+
 export default function PlantScene({ mode, progress, running = true }: { mode: SceneMode; progress?: React.MutableRefObject<number>; running?: boolean }) {
+  const lite = useMemo(isLite, []);
   return (
-    <Canvas shadows dpr={[1, 1.5]} camera={{ position: [9, 3.5, -5], fov: 42, near: 0.1, far: 500 }} frameloop={running ? "always" : "never"}
-      gl={{ antialias: false, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }} style={{ touchAction: "pan-y" }} aria-hidden>
+    <Canvas shadows={lite ? false : "percentage"} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [9, 3.5, -5], fov: 42, near: 0.1, far: 500 }} frameloop={running ? "always" : "never"}
+      gl={{ antialias: lite, powerPreference: "high-performance", toneMapping: lite ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping }} style={{ touchAction: "pan-y" }} aria-hidden>
       <Suspense fallback={null}>
-        <World mode={mode} progress={progress} />
-        <EffectComposer multisampling={4}>
+        <World mode={mode} progress={progress} lite={lite} />
+        {!lite && <EffectComposer multisampling={4}>
           <Bloom intensity={0.55} luminanceThreshold={0.92} luminanceSmoothing={0.25} mipmapBlur />
           <Vignette offset={0.28} darkness={0.55} />
           <Noise opacity={0.045} blendFunction={BlendFunction.SOFT_LIGHT} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-        </EffectComposer>
+        </EffectComposer>}
       </Suspense>
     </Canvas>
   );

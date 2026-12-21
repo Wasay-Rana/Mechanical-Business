@@ -26,7 +26,8 @@ export function Hero() {
   return (
     <section ref={ref} className="theme-night relative isolate flex min-h-svh items-end overflow-hidden bg-[#070a18] text-white">
       <div className="absolute inset-0 -z-10">
-        {enabled ? <PlantScene mode="hero" running={visible} /> : <Image src="/images/port-qasim-plant.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-60" />}
+        <Image src="/images/port-qasim-plant.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-60" />
+        {enabled && <div className="absolute inset-0 animate-[chapterIn_1.2s_ease-out_both]"><PlantScene mode="hero" running={visible} /></div>}
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#070a18] to-transparent" />
       </div>

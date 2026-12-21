@@ -28,7 +28,7 @@ export function Gallery({ items, filterable = false, columns = "default" }: { it
           {([["all", "All"], ...Object.entries(mediaCategories)] as [string, string][]).filter(([k]) => k === "all" || counts[k]).map(([k, label]) => (
             <button key={k} role="tab" aria-selected={cat === k} onClick={() => { setCat(k as MediaCategory | "all"); setOpen(null); }}
               className={`tech border px-4 py-2 transition-colors ${cat === k ? "border-accent bg-accent text-[#0b1020]" : "rule hover:border-accent hover:text-accent"}`}>
-              {label} <span className="opacity-60">{k === "all" ? all.length : counts[k]}</span>
+              {label} <span className={cat === k ? "" : "text-mute"}>{k === "all" ? all.length : counts[k]}</span>
             </button>
           ))}
         </div>

@@ -18,14 +18,14 @@ const chapters = [
 
 /** Pinned scroll story: the camera flies along a rail through the 3D plant as you scroll. Falls back to stacked chapters. */
 export function FlyThrough() {
-  const { ref, enabled, visible } = useStage();
+  const { ref, supported, enabled, visible } = useStage();
   const wrap = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [idx, setIdx] = useState(0);
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
-    if (!enabled || !wrap.current) return;
+    if (!supported || !wrap.current) return;
     gsap.registerPlugin(ScrollTrigger);
     const st = ScrollTrigger.create({
       trigger: wrap.current, start: "top top", end: "bottom bottom",
@@ -37,9 +37,9 @@ export function FlyThrough() {
       },
     });
     return () => st.kill();
-  }, [enabled]);
+  }, [supported]);
 
-  if (!enabled) {
+  if (!supported) {
     const photos = ["/images/port-qasim-plant.jpg", "/images/aga-khan-project.jpg", "/images/port-qasim-plant.jpg", "/images/site-ceremony-3.jpg"];
     return (
       <section className="theme-night bg-[#0b1020] py-24 text-white"><div ref={ref} />
@@ -59,7 +59,8 @@ export function FlyThrough() {
   return (
     <section ref={wrap} className="relative h-[560svh] bg-[#070a18] text-white" aria-label="Fly-through: from the joint to the plant">
       <div ref={ref} className="sticky top-0 h-svh overflow-hidden">
-        <div className="absolute inset-0"><PlantScene mode="fly" progress={progress} running={visible} /></div>
+        <Image src="/images/port-qasim-plant.jpg" alt="" fill sizes="100vw" className="object-cover opacity-50" />
+        {enabled && <div className="absolute inset-0 animate-[chapterIn_1s_ease-out_both]"><PlantScene mode="fly" progress={progress} running={visible} /></div>}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
         {/* chapter copy */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-[88rem] px-6 pb-16 md:pb-20">

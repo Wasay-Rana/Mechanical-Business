@@ -12,7 +12,7 @@ export function ProcessRail({ steps, head }: { steps: string[]; head?: React.Rea
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const dist = () => track.current!.scrollWidth - window.innerWidth + 96;
-      gsap.to(track.current, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: section.current, pin: true, scrub: 0.6, end: () => "+=" + dist(), invalidateOnRefresh: true } });
+      gsap.to(track.current, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: section.current, pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.6, end: () => "+=" + dist(), invalidateOnRefresh: true } });
     });
     return () => mm.revert();
   }, []);

@@ -16,7 +16,7 @@ npm run build && npm start
 ## Where to edit content
 
 Everything is in [`src/content/site.ts`](src/content/site.ts): company details, services, projects, industries, gallery.
-Items marked `verified: false` show an amber **DRAFT** tag until confirmed. Set `NEXT_PUBLIC_SHOW_DRAFT_MARKERS=false` to hide the tags at launch.
+Content lives in `src/content/site.ts`; photos are built from the Facebook export with `node scripts/build-media.mjs` (output: `public/work`, `src/content/media.generated.ts`).
 Images live in `public/images/`.
 
 ## Features

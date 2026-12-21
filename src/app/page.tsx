@@ -3,12 +3,10 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { FlyThrough } from "@/components/FlyThrough";
 import { Stats } from "@/components/Stats";
-import { Ticker } from "@/components/Ticker";
 import { Reveal } from "@/components/Reveal";
 import { Parallax } from "@/components/Parallax";
 import { ProcessRail } from "@/components/ProcessRail";
 import { AssemblyViewer } from "@/components/AssemblyViewer";
-import { Blueprint } from "@/components/Blueprint";
 import { Gallery } from "@/components/Gallery";
 import { VideoReel } from "@/components/VideoReel";
 import { media } from "@/content/media.generated";
@@ -24,7 +22,6 @@ export default function Home() {
       <Hero />
       <FlyThrough />
       <Stats />
-      <Ticker />
 
       {/* 01 — WHO WE ARE */}
       <section className="mx-auto grid max-w-[88rem] gap-14 px-6 py-24 md:py-36 lg:grid-cols-12">
@@ -121,24 +118,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 — DRAWING BOARD */}
-      <section className="section-alt py-24 md:py-36">
-        <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="06" eyebrow="Drawing board" title="Engineered before it is built" intro="Joints, vessels, welds and routes are drawn and checked first. Watch each sheet draw itself." />
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3"><Blueprint kind="duct-joint" /><Blueprint kind="plant-vessel" /><Blueprint kind="weld-detail" /></div>
-        </div>
-      </section>
-
       {/* 06 — PROCESS */}
       <section className="pt-24 md:pt-0">
-        <ProcessRail steps={processSteps} head={<SectionHead index="07" eyebrow="Engineering process" title="From brief to handover" />} />
+        <ProcessRail steps={processSteps} head={<SectionHead index="06" eyebrow="Engineering process" title="From brief to handover" />} />
         <div className="pb-24 md:pb-32" />
       </section>
 
       {/* 07 — SECTORS */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="08" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Hospitals, towers, plants and factories, wherever the job is." />
+          <SectionHead index="07" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Hospitals, towers, plants and factories, wherever the job is." />
           <ul className="border-t rule">
             {industries.map((x, i) => (
               <li key={x.title} className="rule border-b">
@@ -156,7 +145,7 @@ export default function Home() {
 
       {/* 09 — ON SITE */}
       <section className="mx-auto max-w-[88rem] px-6 py-24 md:py-36">
-        <SectionHead index="09" eyebrow="On site" title="Our people & work" intro="From the workshop floor to the plant room." />
+        <SectionHead index="08" eyebrow="On site" title="Our people & work" intro="From the workshop floor to the plant room." />
         <Gallery items={wall} columns="grid" />
         <div className="mt-12 text-center"><Link href="/gallery" className="btn btn-ghost">See all {media.length} photos &amp; films →</Link></div>
       </section>
