@@ -2,3 +2,8 @@ node_modules
 .next
 .env*.local
 next-env.d.ts
+
+# raw Facebook export (private, never commit)
+/content-inbox/
+/content-inbox.zip
+*.zip

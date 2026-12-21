@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import { projects, services } from "@/content/site";
 
 export function Stats() {
-  const items = [["Karachi", "Base of operations"], [String(services.length).padStart(2, "0"), "Service lines"], [String(projects.length).padStart(2, "0"), "Featured project sites"]];
+  const items = [["Karachi", "Base of operations"], [String(services.length).padStart(2, "0"), "Service lines"], [String(projects.length).padStart(2, "0"), "Featured projects"]];
   return (
     <section className="border-b rule">
       <div className="mx-auto grid max-w-[88rem] grid-cols-1 px-6 sm:grid-cols-3">

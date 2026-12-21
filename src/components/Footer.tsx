@@ -9,7 +9,7 @@ export function Footer() {
         <div className="md:col-span-2">
           <Image src={company.logo!} alt={company.name} width={754} height={173} className="logo-img h-10 w-auto" />
           <p className="mt-4 max-w-md text-mute">{company.descriptor} and civil contractor in {company.city}. {company.tagline}.</p>
-          <p className="mt-6"><a className="tech hover:text-white" href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a></p>
+          <p className="mt-6 flex"><a className="tech hover:text-white" href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a><a className="tech ml-6 hover:text-white" href={company.youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>
         </div>
         <div>
           <p className="tech mb-4 text-accent">Navigate</p>
@@ -20,8 +20,7 @@ export function Footer() {
           <ul className="space-y-2 text-mute">
             {company.email && <li><a className="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></li>}
             <li><a className="hover:text-white" href={`tel:${company.phone?.replace(/\s/g, "")}`}>{company.phone}</a></li>
-            {company.address && <li>{company.address}</li>}
-            <li>{company.city}</li>
+            {company.address && <li><a className="hover:text-white" href={company.mapUrl} target="_blank" rel="noopener noreferrer">{company.address}, {company.city} ↗</a></li>}
             <li><Link href="/contact" className="text-accent hover:text-white">Discuss your project →</Link></li>
           </ul>
         </div>

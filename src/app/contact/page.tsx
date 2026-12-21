@@ -15,7 +15,8 @@ export default function Contact() {
           {company.whatsapp && <p><a className="btn btn-ghost" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>}
           {company.email && <p className="tech">{company.email}</p>}
           <p className="tech"><a href={`tel:${company.phone?.replace(/\s/g, "")}`} className="hover:text-white">{company.phone}</a></p>
-          <p className="tech">{company.address ?? company.city}</p>
+          <p className="tech">{company.address ? <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{company.address}, {company.city} ↗</a> : company.city}</p>
+          <p className="tech"><a href={company.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-white">YouTube ↗</a></p>
         </aside>
       </div>
     </div>

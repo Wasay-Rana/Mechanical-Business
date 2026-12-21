@@ -19,10 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const ld = { "@context": "https://schema.org", "@type": "Organization", name: company.name, logo: company.siteUrl + "/images/logo-bridge.jpg", telephone: company.phone, address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" }, url: company.siteUrl, sameAs: [company.facebook], founder: { "@type": "Person", name: company.ceo.name } };
+  const ld = { "@context": "https://schema.org", "@type": "Organization", name: company.name, logo: company.siteUrl + "/images/logo-bridge.jpg", telephone: company.phone, address: { "@type": "PostalAddress", streetAddress: "H-54, Sector 6D, Korangi Industrial Area", addressLocality: "Karachi", addressCountry: "PK" }, url: company.siteUrl, sameAs: [company.facebook, company.youtube], founder: { "@type": "Person", name: company.ceo.name } };
   return (
     <html lang="en" className={`${oswald.variable} ${inter.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}` }} /></head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:p-3 focus:text-ink">Skip to content</a>
         <SmoothScroll />

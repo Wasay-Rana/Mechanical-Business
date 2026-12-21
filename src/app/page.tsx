@@ -8,18 +8,15 @@ import { Reveal } from "@/components/Reveal";
 import { Parallax } from "@/components/Parallax";
 import { ProcessRail } from "@/components/ProcessRail";
 import { AssemblyViewer } from "@/components/AssemblyViewer";
-import { Blueprint, type BlueprintKind } from "@/components/Blueprint";
+import { Blueprint } from "@/components/Blueprint";
+import { Gallery } from "@/components/Gallery";
+import { VideoReel } from "@/components/VideoReel";
+import { media } from "@/content/media.generated";
 import { Magnetic } from "@/components/Magnetic";
 import { SectionHead } from "@/components/SectionHead";
-import { company, industries, processSteps, projects, services, siteGallery } from "@/content/site";
+import { company, industries, photo, processSteps, projects, services, videos } from "@/content/site";
 
-const cardMedia: Record<string, { photo?: string; kind?: BlueprintKind }> = {
-  "civil-construction": { kind: "civil-frame" },
-  "plant-repair-maintenance": { photo: "/images/port-qasim-plant.jpg" },
-  "fabrication-welding": { kind: "weld-detail" },
-  "mechanical-design": { kind: "duct-joint" },
-  "installation-project-execution": { photo: "/images/aga-khan-project.jpg" },
-};
+const wall = ["mechanical-13","fire-90","insulation-75","plant-62","fabrication-58","steel-320","fire-30","mechanical-72","fabrication-330","safety-1","plant-64","insulation-102"].map((id) => media.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m);
 
 export default function Home() {
   return (
@@ -51,15 +48,14 @@ export default function Home() {
       {/* 02 — CATALOGUE OF SERVICES */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="02" eyebrow="What we do" title="Service lines" intro="From civil works to plant repair, fabrication, design and site installation." />
+          <SectionHead index="02" eyebrow="What we do" title="Service lines" intro="Piping, fire-fighting, insulation, fabrication, plant repair, steel and electrical: delivered by one accountable team." />
           <div className="grid gap-px bg-[color-mix(in_srgb,var(--color-white)_14%,transparent)] sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => {
-              const m = cardMedia[s.slug];
-              return (
+                            return (
                 <Reveal key={s.slug} delay={(i % 3) * 0.07} className="bg-ink">
                   <Link href={`/services/${s.slug}`} className="group flex h-full flex-col">
                     <div className="photo-zoom relative aspect-[4/3] overflow-hidden bg-steel">
-                      {m?.photo ? <Image src={m.photo} alt={s.title} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" /> : <div className="absolute inset-0 flex items-center justify-center p-3">{m?.kind && <Blueprint kind={m.kind} className="w-full [&_figcaption]:hidden" />}</div>}
+                      <Image src={photo(s.cover)} alt={s.title} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
                       <span className="num absolute left-4 top-3 text-5xl text-white/90 mix-blend-difference">0{i + 1}</span>
                     </div>
                     <div className="flex flex-1 flex-col p-7">
@@ -71,7 +67,7 @@ export default function Home() {
                 </Reveal>
               );
             })}
-            <Reveal delay={0.14} className="bg-accent text-[#0b1020]">
+            <Reveal delay={0.14} className="bg-accent text-[#0b1020] lg:col-span-2">
               <Link href="/contact" className="group flex h-full min-h-[18rem] flex-col justify-between p-8 sm:col-span-1">
                 <p className="tech !text-[#0b1020]/70">Not sure which fits?</p>
                 <div><h3 className="h-display text-4xl md:text-5xl">Tell us about your project</h3><p className="tech mt-6 !text-[#0b1020] transition-transform group-hover:translate-x-2">Request a quote →</p></div>
@@ -84,7 +80,7 @@ export default function Home() {
       {/* 03 — PROJECTS */}
       <section className="py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="03" eyebrow="Selected work" title="Projects" intro="Real sites and real equipment, documented." />
+          <SectionHead index="03" eyebrow="Selected work" title="Projects" intro="Hospitals, towers and plants across Karachi, documented from site." />
           <div className="space-px">
             {projects.map((p, i) => (
               <Reveal key={p.slug}>
@@ -109,10 +105,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 — INTERACTIVE ASSEMBLY (3D) */}
+      {/* 04 — FILMS */}
+      <section className="border-t rule py-24 md:py-36">
+        <div className="mx-auto max-w-[88rem] px-6">
+          <SectionHead index="04" eyebrow="Films" title="Axion in motion" intro="Our safety standards, our crews on site, our story." />
+          <VideoReel videos={videos} />
+        </div>
+      </section>
+
+      {/* 05 — INTERACTIVE ASSEMBLY (3D) */}
       <section className="border-t rule pb-24 md:pb-36">
         <div className="mx-auto max-w-[88rem] px-6 pt-24 md:pt-36">
-          <SectionHead index="04" eyebrow="Inspect" title="Explore an assembly" intro="Drag to rotate, slide to take it apart, hover a part to identify it. The kind of mechanical joint we install and repair, taken apart so you can see every component." />
+          <SectionHead index="05" eyebrow="Inspect" title="Explore an assembly" intro="Drag to rotate, slide to take it apart, hover a part to identify it. The kind of mechanical joint we install and repair, taken apart so you can see every component." />
           <AssemblyViewer />
         </div>
       </section>
@@ -120,21 +124,21 @@ export default function Home() {
       {/* 05 — DRAWING BOARD */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="05" eyebrow="Drawing board" title="Engineered before it is built" intro="Joints, vessels, welds and routes are drawn and checked first. Watch each sheet draw itself." />
+          <SectionHead index="06" eyebrow="Drawing board" title="Engineered before it is built" intro="Joints, vessels, welds and routes are drawn and checked first. Watch each sheet draw itself." />
           <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3"><Blueprint kind="duct-joint" /><Blueprint kind="plant-vessel" /><Blueprint kind="weld-detail" /></div>
         </div>
       </section>
 
       {/* 06 — PROCESS */}
       <section className="pt-24 md:pt-0">
-        <ProcessRail steps={processSteps} head={<SectionHead index="06" eyebrow="Engineering process" title="From brief to handover" />} />
+        <ProcessRail steps={processSteps} head={<SectionHead index="07" eyebrow="Engineering process" title="From brief to handover" />} />
         <div className="pb-24 md:pb-32" />
       </section>
 
       {/* 07 — SECTORS */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="07" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Industrial plants, institutions and construction, wherever the job is." />
+          <SectionHead index="08" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Hospitals, towers, plants and factories, wherever the job is." />
           <ul className="border-t rule">
             {industries.map((x, i) => (
               <li key={x.title} className="rule border-b">
@@ -150,16 +154,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 08 — ON SITE */}
+      {/* 09 — ON SITE */}
       <section className="mx-auto max-w-[88rem] px-6 py-24 md:py-36">
-        <SectionHead index="08" eyebrow="On site" title="Our people & work" intro="Recognising the teams who deliver." />
-        <div className="grid auto-rows-[200px] grid-cols-2 gap-3 md:auto-rows-[300px] md:grid-cols-5">
-          {siteGallery.map((g, i) => (
-            <div key={g.src} className={`photo-zoom relative overflow-hidden ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}>
-              <Image src={g.src} alt={g.alt} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
+        <SectionHead index="09" eyebrow="On site" title="Our people & work" intro="From the workshop floor to the plant room." />
+        <Gallery items={wall} columns="grid" />
+        <div className="mt-12 text-center"><Link href="/gallery" className="btn btn-ghost">See all {media.length} photos &amp; films →</Link></div>
       </section>
 
       {/* CONTACT BAND */}

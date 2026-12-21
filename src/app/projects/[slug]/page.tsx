@@ -1,44 +1,51 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Media } from "@/components/Media";
-import { Blueprint, type BlueprintKind } from "@/components/Blueprint";
+import { Gallery } from "@/components/Gallery";
 import { projects } from "@/content/site";
+import { media } from "@/content/media.generated";
 
-const kinds: Record<string, BlueprintKind> = { "port-qasim-plant-repair": "plant-vessel", "aga-khan-project": "duct-layout" };
 type P = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { slug } = await params; const p = projects.find((x) => x.slug === slug); return p ? { title: p.title, description: p.summary } : {};
+  const { slug } = await params; const p = projects.find((x) => x.slug === slug);
+  return p ? { title: p.title, description: p.summary, openGraph: { images: [p.image] } } : {};
 }
 
 export default async function ProjectPage({ params }: P) {
   const { slug } = await params; const p = projects.find((x) => x.slug === slug); if (!p) notFound();
-  const related = projects.filter((x) => x.slug !== p.slug);
+  const related = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const items = p.gallery.map((id) => media.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m);
   return (
-    <article className="pt-28">
-      <header className="mx-auto max-w-7xl px-6 pb-12">
-        <p className="tech text-accent">{p.category}</p>
-        <h1 className="h-display mt-4 text-5xl md:text-8xl">{p.title}</h1>
-        <dl className="mt-10 grid gap-6 text-sm md:grid-cols-3">
-          <div><dt className="tech">Industry</dt><dd className="mt-1">{p.industry}</dd></div>
-          <div><dt className="tech">Specialty</dt><dd className="mt-1">{p.specialty}</dd></div>
-          <div><dt className="tech">Client</dt><dd className="mt-1">{p.client ?? "Confidential"}</dd></div>
-        </dl>
-      </header>
-      <Media src={p.image} alt={p.title} label="Main project photograph" className="mx-auto aspect-[21/9] max-w-7xl" priority />
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-20 md:grid-cols-[1fr_2fr]">
-        <p className="tech md:sticky md:top-28 md:self-start">Case study</p>
-        <div className="space-y-12">{p.sections.map((s) => <section key={s.heading}><h2 className="font-display text-2xl uppercase">{s.heading}</h2><p className="mt-3 text-mute">{s.body}</p></section>)}</div>
-      </div>
-      {kinds[p.slug] && <section className="mx-auto max-w-7xl px-6 pb-20"><h2 className="tech mb-6">Technical drawing</h2><Blueprint kind={kinds[p.slug]} className="max-w-3xl" /></section>}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
-        <h2 className="tech mb-6">Gallery</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {(p.gallery.length ? p.gallery : [null, null, null]).map((g, i) => <Media key={i} src={g} alt={`${p.title} photo ${i + 1}`} label={`Gallery photo ${i + 1}`} className="aspect-[4/3]" />)}
+    <article>
+      <header className="theme-night relative flex min-h-[78svh] items-end overflow-hidden bg-ink pb-14 pt-40">
+        <Image src={p.image} alt={p.title} fill priority sizes="100vw" className="object-cover opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20" />
+        <div className="relative mx-auto w-full max-w-[88rem] px-6">
+          <p className="tech text-accent">{p.category} · {p.period}</p>
+          <h1 className="h-display mt-4 max-w-5xl text-[2.6rem] leading-[0.95] sm:text-6xl md:text-8xl">{p.title}</h1>
+          <dl className="mt-10 grid gap-6 text-sm sm:grid-cols-3 md:max-w-4xl">
+            <div><dt className="tech">Client</dt><dd className="mt-1 text-white">{p.client ?? "Confidential"}</dd></div>
+            <div><dt className="tech">Sector</dt><dd className="mt-1 text-white">{p.industry}</dd></div>
+            <div><dt className="tech">Speciality</dt><dd className="mt-1 text-white">{p.specialty}</dd></div>
+          </dl>
         </div>
-      </section>
-      {related.length > 0 && <section className="mx-auto max-w-7xl px-6 pb-28"><h2 className="tech mb-6">Related projects</h2>{related.map((r) => <Link key={r.slug} href={`/projects/${r.slug}`} className="block border-b border-silver/15 py-4 font-display text-2xl uppercase">{r.title}</Link>)}</section>}
+      </header>
+      <div className="mx-auto grid max-w-[88rem] gap-16 px-6 py-24 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="tech mb-8 text-accent">Case study</p>
+          <p className="max-w-3xl text-2xl leading-relaxed text-silver">{p.summary}</p>
+          <div className="mt-14 space-y-12">{p.sections.map((s, i) => <section key={s.heading}><p className="tech text-accent">0{i + 1}</p><h2 className="h-display mt-2 text-3xl">{s.heading}</h2><p className="mt-3 max-w-2xl text-mute">{s.body}</p></section>)}</div>
+        </div>
+        <aside className="lg:col-span-5"><div className="glass brackets p-8 lg:sticky lg:top-28">
+          <p className="tech text-accent">Scope of work</p>
+          <ul className="mt-5">{p.scope.map((x) => <li key={x} className="rule border-b py-3">{x}</li>)}</ul>
+          <Link href="/contact" className="btn btn-primary mt-8 w-full justify-center">Discuss a similar project</Link>
+        </div></aside>
+      </div>
+      {items.length > 0 && <section className="mx-auto max-w-[88rem] px-6 pb-24"><h2 className="tech mb-8 text-accent">Project photographs · {items.length}</h2><Gallery items={items} columns="tight" /></section>}
+      {related.length > 0 && <section className="section-alt py-20"><div className="mx-auto max-w-[88rem] px-6"><h2 className="tech mb-6 text-accent">More projects</h2>{related.map((r) => <Link key={r.slug} href={`/projects/${r.slug}`} className="row-link rule flex items-baseline justify-between border-b px-2 py-6 font-display text-3xl uppercase md:text-5xl">{r.title}<span className="tech">→</span></Link>)}</div></section>}
     </article>
   );
 }

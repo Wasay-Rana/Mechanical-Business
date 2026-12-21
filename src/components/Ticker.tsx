@@ -1,4 +1,4 @@
-const items = ["Civil contracting", "Plant repair", "Precision welding", "Fabrication", "Construction", "Quality", "Safety", "Commitment"];
+const items = ["Mechanical piping", "Fire-fighting", "Insulation & cladding", "Fabrication & welding", "Plant repair", "Steel structures", "Electrical & instrumentation", "Quality", "Safety", "Commitment"];
 export function Ticker() {
   const row = [...items, ...items, ...items, ...items];
   return (

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { company, nav } from "@/content/site";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -41,9 +40,8 @@ export function Header() {
           {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} className="tech transition-colors hover:text-white">{n.label}</Link>)}
           <a href={`tel:${company.phone?.replace(/\s/g, "")}`} className="hidden text-right leading-tight xl:block"><span className="block font-display text-lg tracking-wide">{company.phone}</span><span className="tech block !text-[10px]">{company.city}</span></a>
           <Link href="/contact" className="btn btn-primary !px-5 !py-2.5">Request a quote</Link>
-          <ThemeToggle />
         </nav>
-        <div className="flex items-center gap-3 lg:hidden"><ThemeToggle /><button className="tech" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "Close ✕" : "Menu ☰"}</button></div>
+        <div className="flex items-center gap-3 lg:hidden"><button className="tech" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "Close ✕" : "Menu ☰"}</button></div>
       </div>
       {open && (
         <nav id="mobile-nav" className="h-[calc(100svh-5rem)] overflow-auto border-t border-silver/10 bg-ink px-6 py-6 lg:hidden" aria-label="Mobile">
