@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Media } from "@/components/Media";
-import { Draft } from "@/components/Draft";
+import { Blueprint, type BlueprintKind } from "@/components/Blueprint";
 import { projects } from "@/content/site";
 
+const kinds: Record<string, BlueprintKind> = { "port-qasim-plant-repair": "plant-vessel", "aga-khan-project": "duct-layout" };
 type P = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -24,13 +25,13 @@ export default async function ProjectPage({ params }: P) {
           <div><dt className="tech">Specialty</dt><dd className="mt-1">{p.specialty}</dd></div>
           <div><dt className="tech">Client</dt><dd className="mt-1">{p.client ?? "Confidential"}</dd></div>
         </dl>
-        {!p.verified && <p className="mt-6"><Draft>Details below are placeholders</Draft></p>}
       </header>
       <Media src={p.image} alt={p.title} label="Main project photograph" className="mx-auto aspect-[21/9] max-w-7xl" priority />
       <div className="mx-auto grid max-w-7xl gap-16 px-6 py-20 md:grid-cols-[1fr_2fr]">
         <p className="tech md:sticky md:top-28 md:self-start">Case study</p>
         <div className="space-y-12">{p.sections.map((s) => <section key={s.heading}><h2 className="font-display text-2xl uppercase">{s.heading}</h2><p className="mt-3 text-mute">{s.body}</p></section>)}</div>
       </div>
+      {kinds[p.slug] && <section className="mx-auto max-w-7xl px-6 pb-20"><h2 className="tech mb-6">Technical drawing</h2><Blueprint kind={kinds[p.slug]} className="max-w-3xl" /></section>}
       <section className="mx-auto max-w-7xl px-6 pb-20">
         <h2 className="tech mb-6">Gallery</h2>
         <div className="grid gap-4 md:grid-cols-3">

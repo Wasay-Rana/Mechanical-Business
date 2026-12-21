@@ -13,9 +13,9 @@ export default function Contact() {
         <EnquiryForm />
         <aside className="space-y-6 text-mute">
           {company.whatsapp && <p><a className="btn btn-ghost" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>}
-          <p className="tech">{company.email ?? "Email: to be added"}</p>
+          {company.email && <p className="tech">{company.email}</p>}
           <p className="tech"><a href={`tel:${company.phone?.replace(/\s/g, "")}`} className="hover:text-white">{company.phone}</a></p>
-          <p className="tech">{company.address ?? "Address: to be added"}</p>
+          <p className="tech">{company.address ?? company.city}</p>
         </aside>
       </div>
     </div>

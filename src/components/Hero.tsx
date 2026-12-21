@@ -1,15 +1,23 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Magnetic } from "./Magnetic";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { company } from "@/content/site";
 
+const spots = [
+  { x: 46, y: 58, label: "Process vessel" },
+  { x: 62, y: 10, label: "Overhead ducting" },
+  { x: 82, y: 72, label: "Side duct & branch" },
+  { x: 24, y: 24, label: "Handrails & supports" },
+];
 const facts = ["Civil contracting & construction", "Plant & equipment repair", "Fabrication & welding", "Quality · Safety · Commitment"];
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const [hot, setHot] = useState<number | null>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -34,8 +42,8 @@ export function Hero() {
           </h1>
           <p data-fade className="mt-8 max-w-lg text-lg text-silver md:text-xl">Precision. Innovation. Engineering excellence.<br /><span className="text-mute">{company.descriptor}. {company.tagline}.</span></p>
           <div data-fade className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <Link href="/projects" className="btn btn-primary">Explore our projects →</Link>
-            <Link href="/services" className="btn btn-ghost">Discover our capabilities</Link>
+            <Magnetic><Link href="/projects" className="btn btn-primary w-full sm:w-auto">Explore our projects →</Link></Magnetic>
+            <Magnetic><Link href="/services" className="btn btn-ghost w-full sm:w-auto">Discover our capabilities</Link></Magnetic>
           </div>
         </div>
 
@@ -44,7 +52,15 @@ export function Hero() {
             <Image src="/images/port-qasim-plant.jpg" alt="Process vessel and ducting at the Port Qasim plant" fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
-          <figcaption className="tech absolute inset-x-5 bottom-5 flex items-end justify-between text-white/90">
+          {spots.map((s, i) => (
+            <button key={s.label} onClick={() => setHot(hot === i ? null : i)} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} aria-label={s.label} aria-expanded={hot === i}
+              className="group absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+              <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" aria-hidden />
+              <span className="relative flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-black/50 font-mono text-[10px] text-white backdrop-blur">{i + 1}</span>
+              {hot === i && <span className="tech absolute left-9 top-1/2 -translate-y-1/2 whitespace-nowrap bg-black/80 px-3 py-2 text-white">{s.label}</span>}
+            </button>
+          ))}
+          <figcaption className="tech pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between text-white/90">
             <span>Fig. 01 — Port Qasim plant</span><span className="text-accent">Repair works</span>
           </figcaption>
         </figure>

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { company, nav, services } from "@/content/site";
-import { Draft } from "./Draft";
 
 export function Footer() {
   return (
@@ -19,14 +18,15 @@ export function Footer() {
         <div>
           <p className="tech mb-4 text-accent">Contact</p>
           <ul className="space-y-2 text-mute">
-            <li>{company.email ?? <>Email <Draft>Add</Draft></>}</li>
+            {company.email && <li><a className="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></li>}
             <li><a className="hover:text-white" href={`tel:${company.phone?.replace(/\s/g, "")}`}>{company.phone}</a></li>
-            <li>{company.address ?? <>Address <Draft>Add</Draft></>}</li>
+            {company.address && <li>{company.address}</li>}
+            <li>{company.city}</li>
             <li><Link href="/contact" className="text-accent hover:text-white">Discuss your project →</Link></li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-silver/10 px-6 pb-24 pt-6 text-center md:pb-6"><p className="tech">© {new Date().getFullYear()} {company.name}. All rights reserved. · Privacy policy <Draft>Add</Draft></p></div>
+      <div className="border-t border-silver/10 px-6 pb-24 pt-6 text-center md:pb-6"><p className="tech">© {new Date().getFullYear()} {company.name}. All rights reserved. </p></div>
     </footer>
   );
 }
