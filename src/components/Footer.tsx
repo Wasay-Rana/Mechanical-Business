@@ -1,0 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import { company, nav, services } from "@/content/site";
+import { Draft } from "./Draft";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-silver/10 bg-steel/40">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <Image src={company.logo!} alt={company.name} width={754} height={173} className="logo-img h-10 w-auto" />
+          <p className="mt-4 max-w-md text-mute">{company.descriptor} and civil contractor in {company.city}. {company.tagline}.</p>
+          <p className="mt-6"><a className="tech hover:text-white" href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a></p>
+        </div>
+        <div>
+          <p className="tech mb-4 text-accent">Navigate</p>
+          <ul className="space-y-2">{nav.map((n) => <li key={n.href}><Link href={n.href} className="text-mute hover:text-white">{n.label}</Link></li>)}</ul>
+        </div>
+        <div>
+          <p className="tech mb-4 text-accent">Contact</p>
+          <ul className="space-y-2 text-mute">
+            <li>{company.email ?? <>Email <Draft>Add</Draft></>}</li>
+            <li><a className="hover:text-white" href={`tel:${company.phone?.replace(/\s/g, "")}`}>{company.phone}</a></li>
+            <li>{company.address ?? <>Address <Draft>Add</Draft></>}</li>
+            <li><Link href="/contact" className="text-accent hover:text-white">Discuss your project →</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-silver/10 px-6 pb-24 pt-6 text-center md:pb-6"><p className="tech">© {new Date().getFullYear()} {company.name}. All rights reserved. · Privacy policy <Draft>Add</Draft></p></div>
+    </footer>
+  );
+}
