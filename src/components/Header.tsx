@@ -38,7 +38,6 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} className="tech transition-colors hover:text-white">{n.label}</Link>)}
-          <a href={`tel:${company.phone?.replace(/\s/g, "")}`} className="hidden text-right leading-tight xl:block"><span className="block font-display text-lg tracking-wide">{company.phone}</span><span className="tech block !text-[10px]">{company.city}</span></a>
           <Link href="/contact" className="btn btn-primary !px-5 !py-2.5">Request a quote</Link>
         </nav>
         <div className="flex items-center gap-3 lg:hidden"><button className="tech" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "Close ✕" : "Menu ☰"}</button></div>
