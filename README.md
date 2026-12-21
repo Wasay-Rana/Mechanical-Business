@@ -21,7 +21,8 @@ Images live in `public/images/`.
 
 ## Features
 
-- Cinematic 3D hero (falls back to a static drawing without WebGL / with reduced motion; stops rendering off-screen)
+- Cinematic 3D hero and a pinned scroll-driven fly-through (joint -> inside the duct -> out over the plant at dusk), built with Three.js / React Three Fiber; falls back to real photos without WebGL or with reduced motion, and stops rendering off-screen
+- Interactive exploded 3D assembly viewer, self-drawing CAD-style drawings, Lenis smooth scrolling, scroll progress line, pinned horizontal process rail
 - Dark and light themes (follows the system setting, with a manual toggle)
 - Mobile-first layouts, WhatsApp button, enquiry form with server-side validation, honeypot, rate limit and safe file handling
 - SEO: metadata, sitemap, robots, structured data

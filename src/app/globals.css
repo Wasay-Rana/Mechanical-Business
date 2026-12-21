@@ -72,6 +72,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .photo-zoom img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s; filter: saturate(.85) contrast(1.05); }
 .photo-zoom:hover img { transform: scale(1.06); filter: saturate(1.05) contrast(1.05); }
 
+/* Always-dark cinematic blocks keep dark tokens even in light theme */
+.theme-night { --color-ink: #0b1020; --color-steel: #182b3a; --color-accent: #36a9e1; --color-silver: #c2c9ce; --color-mute: #aab7c2; --color-white: #ffffff; color: #fff; }
+
 /* ---- Balanced rhythm: sections that flip palette (paper in dark theme, ink in light theme) ---- */
 html:not([data-theme="light"]) .section-alt {
   --color-ink: #f3f5f6; --color-steel: #e3e9ed; --color-accent: #0b7bb5; --color-silver: #34454f; --color-mute: #52626d; --color-white: #101820;
@@ -89,3 +92,7 @@ html[data-theme="light"] .section-alt {
 .row-link:hover, .row-link:focus-visible { color: #fff; }
 .row-link:hover *, .row-link:focus-visible * { color: inherit !important; }
 .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+@keyframes chapterIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+html[data-theme="light"] .theme-night .logo-img { filter: none; }

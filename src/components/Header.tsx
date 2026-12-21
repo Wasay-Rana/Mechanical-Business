@@ -2,22 +2,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { company, nav } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const path = usePathname();
+  const overHero = path === "/" && !solid && !open;
   useEffect(() => { const f = () => setSolid(window.scrollY > 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-silver/10 bg-ink/80 backdrop-blur-xl ${solid || open ? "" : "lg:border-transparent lg:bg-transparent lg:backdrop-blur-none"}`}>
+    <header className={`${overHero ? "theme-night " : ""}fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-silver/10 bg-ink/80 backdrop-blur-xl ${solid || open ? "" : "lg:border-transparent lg:bg-transparent lg:backdrop-blur-none"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link href="/" onClick={() => setOpen(false)} aria-label={company.name}>
           <Image src={company.logo!} alt={company.name} width={754} height={173} className="logo-img h-8 w-auto sm:h-9" priority />
         </Link>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} className="tech transition-colors hover:text-white">{n.label}</Link>)}
-          <Link href="/contact" className="btn btn-primary !px-5 !py-2.5">Get a quote</Link>
+          <a href={`tel:${company.phone?.replace(/\s/g, "")}`} className="hidden text-right leading-tight xl:block"><span className="block font-display text-lg tracking-wide">{company.phone}</span><span className="tech block !text-[10px]">{company.city}</span></a>
+          <Link href="/contact" className="btn btn-primary !px-5 !py-2.5">Request a quote</Link>
           <ThemeToggle />
         </nav>
         <div className="flex items-center gap-3 lg:hidden"><ThemeToggle /><button className="tech" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "Close ✕" : "Menu ☰"}</button></div>
