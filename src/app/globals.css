@@ -96,3 +96,15 @@ html[data-theme="light"] .section-alt {
 @keyframes chapterIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes dash { to { stroke-dashoffset: -24; } }
 html[data-theme="light"] .theme-night .logo-img { filter: none; }
+
+/* ---- Transparent adaptive header: tone follows whatever is behind it ---- */
+.theme-paper { --color-ink: #f3f5f6; --color-steel: #e3e9ed; --color-accent: #0b7bb5; --color-silver: #1c2a34; --color-mute: #34454f; --color-white: #0b1218; color: #0b1218; }
+.theme-paper .logo-img { filter: invert(1); }
+.site-header { background: transparent; }
+.site-header::before { content: ""; position: absolute; inset: 0 0 -1.5rem 0; z-index: -1; pointer-events: none; transition: opacity .4s; }
+.site-header.theme-night::before { background: linear-gradient(to bottom, rgb(8 12 20 / .72), rgb(8 12 20 / .38) 60%, transparent); }
+.site-header.theme-paper::before { background: linear-gradient(to bottom, rgb(243 245 246 / .88), rgb(243 245 246 / .5) 60%, transparent); }
+.site-header.theme-night { text-shadow: 0 1px 14px rgb(0 0 0 / .55); }
+.site-header .tech, .site-header nav a:not(.btn) { color: var(--color-white); opacity: .96; }
+.site-header nav a:not(.btn):hover { color: var(--color-accent); }
+.site-header .btn-primary { text-shadow: none; }

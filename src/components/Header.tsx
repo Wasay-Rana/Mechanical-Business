@@ -8,12 +8,31 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
+  const [tone, setTone] = useState<"night" | "paper">("night");
   const path = usePathname();
-  const overHero = path === "/" && !solid && !open;
-  useEffect(() => { const f = () => setSolid(window.scrollY > 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  useEffect(() => {
+    const lum = (c: string) => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b, al = "1"] = m.map(Number); if (+al < 0.5) return null; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+    const probe = () => {
+      const hdr = document.querySelector<HTMLElement>(".site-header");
+      let l: number | null = null;
+      for (const x of [0.2, 0.5, 0.8]) {
+        for (const el of document.elementsFromPoint(innerWidth * x, 48)) {
+          if (hdr?.contains(el) || el.tagName === "CANVAS") continue;
+          let n: Element | null = el;
+          while (n && l === null) { l = lum(getComputedStyle(n).backgroundColor); n = n.parentElement; }
+          if (l !== null) break;
+        }
+        if (l !== null) break;
+      }
+      setTone(l !== null && l > 0.6 ? "paper" : "night");
+    };
+    let raf = 0; const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(probe); };
+    probe(); const t = setTimeout(probe, 400);
+    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, [path]);
   return (
-    <header className={`${overHero ? "theme-night " : ""}fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-silver/10 bg-ink/80 backdrop-blur-xl ${solid || open ? "" : "lg:border-transparent lg:bg-transparent lg:backdrop-blur-none"}`}>
+    <header className={`site-header ${open ? "theme-night " : tone === "paper" ? "theme-paper " : "theme-night "}fixed inset-x-0 top-0 z-50 transition-colors duration-300`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link href="/" onClick={() => setOpen(false)} aria-label={company.name}>
           <Image src={company.logo!} alt={company.name} width={754} height={173} className="logo-img h-8 w-auto sm:h-9" priority />

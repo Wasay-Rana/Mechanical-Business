@@ -18,7 +18,7 @@ export default function About() {
           <div>
             <p className="tech text-accent">{company.ceo.title}</p>
             <h2 className="h-display mt-3 text-5xl">{company.ceo.name}</h2>
-            <p className="mt-6 text-lg text-silver">As Chief Executive Officer, {company.ceo.name} leads {company.name} with a simple standard: do the work properly, keep every site safe, and stand behind the result.</p>
+            <p className="mt-6 text-lg text-silver">As CEO, {company.ceo.name} leads {company.name} with a simple standard: do the work properly, keep every site safe, and stand behind the result.</p>
             <div className="mt-12 grid gap-8 sm:grid-cols-3">
               {[["Quality", "Work built and repaired to specification, checked before handover."], ["Safety", "Every site run under disciplined safety control."], ["Commitment", "Clear communication and accountability from first call to final handover."]].map(([h, b]) => (
                 <div key={h}><p className="tech text-accent">{h}</p><p className="mt-3 text-mute">{b}</p></div>

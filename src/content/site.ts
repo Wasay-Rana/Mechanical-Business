@@ -17,7 +17,7 @@ export const company = {
   descriptor: "Mechanical & Engineering Company",
   tagline: "Quality • Safety • Commitment",
   city: "Karachi, Pakistan",
-  ceo: { name: "Mr. Shahid Mehmood", title: "Chief Executive Officer", photo: "/images/shahid-mehmood-portrait.png" as string | null, verified: true },
+  ceo: { name: "Mr. Shahid Mehmood", title: "CEO", photo: "/images/shahid-mehmood-portrait.png" as string | null, verified: true },
   facebook: "https://www.facebook.com/Mechanicalengineeringcompany/",
   email: null as string | null, // TODO owner
   phone: "+92 304 2750767" as string | null,
