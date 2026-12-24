@@ -184,7 +184,7 @@ function LightPole({ x, z, m }: { x: number; z: number; m: Mats }) {
 }
 
 function World({ mode, progress, lite }: { mode: SceneMode; progress?: React.MutableRefObject<number>; lite: boolean }) {
-  const { camera, pointer, size } = useThree();
+  const { camera, pointer, size, invalidate } = useThree();
   const p = useRef(0); const head = useRef<THREE.PointLight>(null); const plant = useRef<THREE.Group>(null);
   const narrow = size.width / size.height < 0.85;
 
@@ -202,6 +202,8 @@ function World({ mode, progress, lite }: { mode: SceneMode; progress?: React.Mut
     lamp: new THREE.MeshBasicMaterial({ color: "#ffe2b0" }),
   }), [duct, tank, roof, steel, dark, pad]);
 
+  // Hero drifts slowly, so 30 fps looks identical and halves GPU work and battery use.
+  useEffect(() => { if (mode !== "hero") return; const id = setInterval(invalidate, lite ? 50 : 33); return () => clearInterval(id); }, [mode, invalidate, lite]);
   useEffect(() => { plant.current?.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } }); }, [mats]);
 
   useFrame((state, dt) => {
@@ -250,7 +252,7 @@ const isLite = () => typeof window !== "undefined" && (window.innerWidth < 820 |
 export default function PlantScene({ mode, progress, running = true }: { mode: SceneMode; progress?: React.MutableRefObject<number>; running?: boolean }) {
   const lite = useMemo(isLite, []);
   return (
-    <Canvas shadows={lite ? false : "percentage"} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [9, 3.5, -5], fov: 42, near: 0.1, far: 500 }} frameloop={running ? "always" : "never"}
+    <Canvas shadows={lite ? false : "percentage"} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [9, 3.5, -5], fov: 42, near: 0.1, far: 500 }} frameloop={running ? (mode === "hero" ? "demand" : "always") : "never"}
       gl={{ antialias: lite, powerPreference: "high-performance", toneMapping: lite ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping }} style={{ touchAction: "pan-y" }} aria-hidden>
       <Suspense fallback={null}>
         <World mode={mode} progress={progress} lite={lite} />

@@ -11,7 +11,7 @@ const R = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 // category -> label; groups: [category, project|null, alt text, gids]
 export const CATS = {
   mechanical: "Mechanical & Piping", fire: "Fire-fighting", insulation: "Insulation & Cladding", fabrication: "Fabrication & Welding",
-  plant: "Plant Repair & Ductwork", steel: "Steel Structures", civil: "Civil & Construction", electrical: "Electrical & Instrumentation", safety: "Safety & Team",
+  plant: "Plant Repair & Ductwork", steel: "Steel Structures", civil: "Construction", electrical: "Electrical & Instrumentation", safety: "Safety & Team",
 };
 const G = [
   ["mechanical", "aga-khan-project", "Mechanical works at Aga Khan University Hospital, Karachi: chilled-water and utility piping", [13, 14, 15, 16, 17, 18, 19, 20, 21, 11, 12]],
@@ -34,7 +34,7 @@ const G = [
   ["fabrication", null, "Process piping skids fabricated and ready for dispatch", [301, 303, 304, 306]],
   ["steel", null, "Pre-engineered steel building (PEB) fabrication and erection", [215, 216, 217, 218, 219]],
   ["steel", null, "Steel structures and sheds", [296, 297, 298, 319, 320, 321, 322, 323]],
-  ["civil", null, "Civil construction: foundations and structure", [10, 59, 60]],
+  ["civil", null, "Foundation and structural works on site", [10, 59, 60]],
   ["electrical", null, "Electrical control panel work in Karachi", [153, 154, 155, 295, 346, 237, 238, 240, 123, 178, 182, 161]],
   ["safety", null, "Certificate of appreciation presented to a site team member", [1, 3, 4, 5]],
   ["safety", "aga-khan-project", "Toolbox talk before starting work at the Aga Khan University Hospital site", [22, 23, 24, 25, 26]],

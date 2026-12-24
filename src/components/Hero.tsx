@@ -38,7 +38,7 @@ export function Hero() {
           <span className="block overflow-hidden whitespace-nowrap pb-[.06em]"><span data-line className="block">Engineering</span></span>
           <span className="block overflow-hidden whitespace-nowrap pb-[.06em]"><span data-line className="block text-accent">the future.</span></span>
         </h1>
-        <p data-fade className="mt-7 max-w-lg text-lg text-white/80 md:text-xl">Precision. Innovation. Engineering excellence.<br /><span className="text-white/60">{company.descriptor} and civil contractor.</span></p>
+        <p data-fade className="mt-7 max-w-lg text-lg text-white/80 md:text-xl">Precision. Innovation. Engineering excellence.<br /><span className="text-white/60">{company.descriptor}, Karachi.</span></p>
         <div data-fade className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
           <Magnetic><Link href="/projects" className="btn btn-primary w-full sm:w-auto">Explore our projects →</Link></Magnetic>
           <Magnetic><Link href="/services" className="btn btn-ghost w-full !text-white sm:w-auto">Discover our capabilities</Link></Magnetic>

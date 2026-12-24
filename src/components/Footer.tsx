@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
         <div className="md:col-span-2">
           <Image src={company.logo!} alt={company.name} width={754} height={173} className="logo-img h-10 w-auto" />
-          <p className="mt-4 max-w-md text-mute">{company.descriptor} and civil contractor in {company.city}. {company.tagline}.</p>
+          <p className="mt-4 max-w-md text-mute">{company.descriptor} serving Karachi and its neighbouring industrial areas. {company.tagline}.</p>
           <p className="mt-6 flex"><a className="tech hover:text-white" href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a><a className="tech ml-6 hover:text-white" href={company.youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>
         </div>
         <div>

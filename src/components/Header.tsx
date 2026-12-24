@@ -25,10 +25,10 @@ export function Header() {
       }
       setTone(l !== null && l > 0.6 ? "paper" : "night");
     };
-    let raf = 0; const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(probe); };
+    let last = 0; let tm: ReturnType<typeof setTimeout>; const on = () => { const now = performance.now(); clearTimeout(tm); if (now - last > 140) { last = now; probe(); } else tm = setTimeout(() => { last = performance.now(); probe(); }, 140); };
     probe(); const t = setTimeout(probe, 400);
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
-    return () => { clearTimeout(t); cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+    return () => { clearTimeout(t); clearTimeout(tm); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, [path]);
   return (
     <header className={`site-header ${open ? "theme-night " : tone === "paper" ? "theme-paper " : "theme-night "}fixed inset-x-0 top-0 z-50 transition-colors duration-300`}>

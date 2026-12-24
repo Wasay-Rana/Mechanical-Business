@@ -29,7 +29,7 @@ export default function Home() {
           <Reveal>
             <p className="tech mb-6 text-accent"><span className="mr-3 text-mute">/ 01</span>Who we are</p>
             <h2 className="h-display text-[2.6rem] sm:text-6xl md:text-7xl">Built on quality, safety and commitment.</h2>
-            <p className="mt-10 max-w-2xl text-xl leading-relaxed text-silver">{company.name} is a {company.descriptor.toLowerCase()} and civil contractor based in {company.city}. We build, repair and restore, from construction sites to industrial plant equipment, and we stay accountable from first inspection to final handover.</p>
+            <p className="mt-10 max-w-2xl text-xl leading-relaxed text-silver">{company.name} is a {company.descriptor.toLowerCase()} based in Korangi Industrial Area, Karachi. We install, fabricate and repair, from hospital plant rooms and towers to industrial plant equipment, and we stay accountable from first inspection to final handover.</p>
             <p className="mt-6 max-w-2xl text-mute">Every project is run on three commitments: <span className="text-white">quality</span> in the work, <span className="text-white">safety</span> on site, and <span className="text-white">commitment</span> to the client.</p>
             <Link href="/about" className="btn btn-ghost mt-10">About the company</Link>
           </Reveal>
@@ -127,7 +127,7 @@ export default function Home() {
       {/* 07 — SECTORS */}
       <section className="section-alt py-24 md:py-36">
         <div className="mx-auto max-w-[88rem] px-6">
-          <SectionHead index="07" eyebrow="Sectors" title="Karachi-based. Working across Pakistan." intro="Hospitals, towers, plants and factories, wherever the job is." />
+          <SectionHead index="07" eyebrow="Sectors" title="Karachi and its neighbouring industrial areas." intro="Hospitals, towers, plants and factories across Karachi, Korangi and Port Qasim." />
           <ul className="border-t rule">
             {industries.map((x, i) => (
               <li key={x.title} className="rule border-b">

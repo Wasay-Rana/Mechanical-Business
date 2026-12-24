@@ -8,7 +8,7 @@ const blocks = [
   ["Engineering & drawings", "Work starts from clear drawings and a checked scope, so fabrication and site crews build the same thing."],
   ["Fabrication & welding", "Controlled cutting, fit-up and welding of steel and ductwork, with attention to joint preparation and finish."],
   ["Inspection", "Visual and dimensional checks at each stage, so problems are caught early and not at handover."],
-  ["Site safety", "Method planning, safe access and supervision on every site, from civil works to plant repair."],
+  ["Site safety", "Method planning, safe access and supervision on every site, from plant rooms to plant repair."],
 ];
 
 export default function Tech() {

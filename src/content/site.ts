@@ -71,11 +71,11 @@ export const services: Service[] = [
     applications: ["Industrial plants", "Process equipment", "Ducting and structures"], verified: true,
   },
   {
-    slug: "steel-structures-civil", title: "Steel Structures & Civil Works", category: "steel", cover: "steel-320",
-    summary: "Pre-engineered steel buildings, sheds and civil construction.",
-    description: "Fabrication and erection of pre-engineered steel buildings (PEB), steel structures and sheds, plus civil contracting and construction works with site safety at the centre of delivery.",
-    capabilities: ["Pre-engineered buildings (PEB)", "Steel structures and sheds", "Civil and construction works", "Site safety management"],
-    applications: ["Factories and warehouses", "Commercial buildings", "Residential construction"], verified: true,
+    slug: "steel-structures", title: "Steel Structures & Buildings", category: "steel", cover: "steel-320",
+    summary: "Pre-engineered steel buildings, sheds and structural steelwork.",
+    description: "Fabrication and erection of pre-engineered steel buildings (PEB), steel structures and sheds, erected under site safety control.",
+    capabilities: ["Pre-engineered buildings (PEB)", "Steel structures and sheds", "Structural steelwork and erection", "Site safety management"],
+    applications: ["Factories and warehouses", "Commercial buildings", "Industrial sheds"], verified: true,
   },
   {
     slug: "electrical-instrumentation", title: "Electrical & Instrumentation", category: "electrical", cover: "electrical-153",
